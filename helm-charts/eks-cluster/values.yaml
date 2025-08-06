@@ -1,0 +1,53 @@
+# EKS Cluster Configuration
+cluster:
+  name: my-eks-cluster
+  version: "1.28"
+  region: ap-northeast-1
+  
+  # These values should be populated from Terraform outputs
+  vpc:
+    id: ""
+    privateSubnetIds: []
+    clusterSecurityGroupId: ""
+    nodesSecurityGroupId: ""
+  
+  iam:
+    clusterRoleArn: ""
+    nodeGroupRoleArn: ""
+
+# Node Group Configuration
+nodeGroups:
+  - name: main-nodes
+    instanceTypes:
+      - t3.medium
+    scalingConfig:
+      minSize: 1
+      maxSize: 4
+      desiredSize: 2
+    capacityType: ON_DEMAND
+    amiType: AL2_x86_64
+
+# Add-ons Configuration
+addons:
+  awsLoadBalancerController:
+    enabled: true
+    version: "v2.7.2"
+  
+  ebsCsiDriver:
+    enabled: true
+    version: "v1.24.0"
+  
+  coreDns:
+    enabled: true
+  
+  kubeProxy:
+    enabled: true
+  
+  vpcCni:
+    enabled: true
+
+# Tags
+tags:
+  Environment: dev
+  Project: eks-test
+  ManagedBy: helm

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.cluster.name }}-config
+  namespace: kube-system
+data:
+  cluster-name: {{ .Values.cluster.name }}
+  region: {{ .Values.cluster.region }}
+  vpc-id: {{ .Values.cluster.vpc.id }}
+---
+# Note: EKS cluster creation is typically done via AWS CLI or eksctl
+# This is a placeholder for cluster configuration
+# The actual cluster creation will be handled by the deployment script

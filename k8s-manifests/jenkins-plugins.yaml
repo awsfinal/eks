@@ -1,0 +1,73 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jenkins-plugins
+  namespace: jenkins
+data:
+  plugins.txt: |
+    ant:latest
+    antisamy-markup-formatter:latest
+    build-timeout:latest
+    credentials-binding:latest
+    timestamper:latest
+    ws-cleanup:latest
+    github-branch-source:latest
+    pipeline-github-lib:latest
+    pipeline-stage-view:latest
+    git:latest
+    github:latest
+    github-api:latest
+    docker-workflow:latest
+    docker-commons:latest
+    docker-build-step:latest
+    kubernetes:latest
+    kubernetes-credentials:latest
+    aws-credentials:latest
+    pipeline-aws:latest
+    htmlpublisher:latest
+    workflow-aggregator:latest
+    pipeline-stage-view:latest
+    blueocean:latest
+    slack:latest
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jenkins-config
+  namespace: jenkins
+data:
+  jenkins.yaml: |
+    jenkins:
+      systemMessage: "Jenkins configured automatically by Configuration as Code"
+      numExecutors: 2
+      mode: NORMAL
+      scmCheckoutRetryCount: 3
+      
+    security:
+      globalJobDslSecurityConfiguration:
+        useScriptSecurity: false
+        
+    unclassified:
+      location:
+        adminAddress: "admin@example.com"
+        url: "http://jenkins-service.jenkins.svc.cluster.local"
+        
+      globalLibraries:
+        libraries:
+        - name: "shared-library"
+          retriever:
+            modernSCM:
+              scm:
+                git:
+                  remote: "https://github.com/awsfinal/front.git"
+                  
+    tool:
+      git:
+        installations:
+        - name: "Default"
+          home: "/usr/bin/git"
+          
+      dockerTool:
+        installations:
+        - name: "docker"
+          home: "/usr/bin/docker"
